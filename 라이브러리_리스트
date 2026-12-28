@@ -1,0 +1,60 @@
+--------------------------------------------------------------------------------
+1. 아두이노 IDE 필수 라이브러리 (1~3단계 및 개별 센서 테스트용)
+--------------------------------------------------------------------------------
+Adafruit GC9A01A
+DHT sensor library
+ArduinoJson  
+
+[설치 방법] Arduino IDE 실행 -> 왼쪽 책 모양 아이콘(라이브러리 매니저) 클릭 -> 검색 후 설치
+
+① Adafruit GC9A01A (필수 - 원형 디스플레이 제어)
+   - 검색어: Adafruit GC9A01A
+   - 제작자: Adafruit
+   - 비고: 설치 시 "Install all" 창이 뜨면 클릭하여 'Adafruit GFX Library' 및 
+           'Adafruit BusIO' 의존성 패키지를 함께 설치하세요.
+
+② DHT sensor library (필수 - DHT11 온습도 센서 제어)
+   - 검색어: DHT sensor library
+   - 제작자: Adafruit
+   - 비고: 설치 시 함께 뜨는 'Adafruit Unified Sensor'도 같이 설치하세요.
+
+③ ArduinoJson (필수 - 파이썬과 JSON 데이터 통신)
+   - 검색어: ArduinoJson
+   - 제작자: Benoit Blanchon
+   - 비고: 3단계 통합 펌웨어(03_arduino_full_serial.ino) 컴파일에 필수입니다.
+
+④ Servo (기본 내장)
+   - 아두이노 IDE에 기본 내장되어 있으므로 별도 설치가 필요 없습니다.
+   
+
+--------------------------------------------------------------------------------
+2. 파이썬(Python) 필수 라이브러리 (4~8단계 노트북 실행용)
+--------------------------------------------------------------------------------
+[설치 방법] VS Code 하단 터미널(Terminal)을 열고 아래 명령어를 복사해 실행하세요.
+
+▶ [방법 A] 일반 PC / Windows / 기본 Python 일괄 설치 명령어:
+pip install pyserial SpeechRecognition pyaudio gTTS pygame keyboard google-genai opencv-python pillow ultralytics
+
+--------------------------------------------------------------------------------
+3. 파이썬 라이브러리별 역할 및 사용 단계 요약
+--------------------------------------------------------------------------------
+- pyserial          : 아두이노와 USB 시리얼 통신 (4, 6, 8단계)
+- SpeechRecognition : 마이크 한국어 음성 인식 STT (5, 6, 8단계)
+- pyaudio           : 노트북/웹캠 마이크 오디오 입력 장치 연결 (5, 6, 8단계)
+- gTTS              : 한국어 텍스트를 음성 파일로 변환 TTS (5, 6, 8단계)
+- pygame            : 변환된 한국어 음성(mp3) 스피커 재생 (5, 6, 8단계)
+- keyboard          : [Space] 키 Push-to-Talk 버튼 감지 (5, 6, 8단계)
+- google-genai      : Google Gemini 멀티모달(VLM/LLM) API 호출 (6, 8단계)
+- opencv-python     : USB 웹캠 영상 읽기 및 화면 출력 (6, 7, 8단계)
+- pillow            : 웹캠 이미지를 Gemini VLM 전송용 포맷으로 변환 (6, 8단계)
+- ultralytics       : 코랩에서 학습한 손 제스처 YOLO(best.pt) 실행 (7, 8단계)
+--------------------------------------------------------------------------------
+
+
+4. Google Colab(7단계 모델 학습용) & 사전 준비 계정
+--------------------------------------------------------------------------------
+- Google Colab      : `!pip install ultralytics` (노트북 셀 내 1줄 실행)
+- Google AI Studio  : Gemini API 키 무료 발급 필수 (https://aistudio.google.com)
+                      ※ 개인별로 각자 1개씩 무료 API 키를 발급받아 코드에 입력하세요.
+================================================================================
+
