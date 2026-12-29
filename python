@@ -1,2 +1,5 @@
 & "C:\Users\USER\AppData\Local\Programs\Python\Python311\python.exe" -m
 C:\Users\USER\AppData\Local\Programs\Python\Python311\python.exe -m 
+
+
+& "C:\Users\USER\AppData\Local\Programs\Python\Python311\python.exe" -m ensurepip --upgrade
